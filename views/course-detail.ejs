@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= course.title %> - Skill Academy</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">Skill Academy</a>
+            </div>
+            <div class="nav-menu">
+                <a href="/courses">Courses</a>
+                <% if (user) { %>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/logout">Logout</a>
+                    <span class="welcome-text">Welcome, <%= user.full_name || user.username %></span>
+                <% } else { %>
+                    <a href="/login">Login</a>
+                    <a href="/register" class="btn-primary">Sign Up</a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 40px 20px;">
+        <% if (typeof enrolled !== 'undefined' && enrolled) { %>
+            <div class="success-message">Successfully enrolled in the course!</div>
+        <% } %>
+        
+        <div class="course-detail">
+            <img src="<%= course.thumbnail_url || '/images/default-course.jpg' %>" alt="<%= course.title %>" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 10px; margin-bottom: 30px;">
+            
+            <h1><%= course.title %></h1>
+            
+            <div class="course-meta" style="margin: 20px 0;">
+                <span class="course-level"><%= course.level %></span>
+                <span style="margin-left: 15px;">By <strong><%= course.instructor_name %></strong></span>
+                <span style="margin-left: 15px;">Category: <strong><%= course.category_name %></strong></span>
+                <span style="margin-left: 15px;">Duration: <strong><%= course.duration_hours %> hours</strong></span>
+            </div>
+            
+            <div style="font-size: 24px; color: #4a90e2; margin: 20px 0;">
+                $<%= course.price %>
+            </div>
+            
+            <div style="margin: 30px 0;">
+                <h3>Description</h3>
+                <p><%= course.description %></p>
+            </div>
+            
+            <% if (user) { %>
+                <% if (isEnrolled) { %>
+                    <div class="success-message" style="margin: 20px 0;">You are enrolled in this course!</div

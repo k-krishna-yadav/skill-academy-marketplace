@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - Skill Academy</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">Skill Academy</a>
+            </div>
+            <div class="nav-menu">
+                <a href="/courses">Courses</a>
+                <% if (user) { %>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/logout">Logout</a>
+                    <span class="welcome-text">Welcome, <%= user.full_name || user.username %></span>
+                <% } else { %>
+                    <a href="/login">Login</a>
+                    <a href="/register" class="btn-primary">Sign Up</a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 40px 20px;">
+        <h1 style="margin-bottom: 30px;">All Courses</h1>
+        
+        <div class="course-grid">
+            <% courses.forEach(course => { %>
+                <div class="course-card">
+                    <img src="<%= course.thumbnail_url || '/images/default-course.jpg' %>" alt="<%= course.title %>">
+                    <div class="course-info">
+                        <span class="course-level"><%= course.level %></span>
+                        <h3><%= course.title %></h3>
+                        <p class="instructor">By <%= course.instructor_name %></p>
+                        <p class="description"><%= course.description.substring(0, 100) %>...</p>
+                        <div class="course-footer">
+                            <span class="price">$<%= course.price %></span>
+                            <a href="/courses/<%= course.id %>" class="btn-secondary">View Course</a>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Skill Academy. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

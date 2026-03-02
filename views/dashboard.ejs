@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Skill Academy</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">Skill Academy</a>
+            </div>
+            <div class="nav-menu">
+                <a href="/courses">Courses</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/logout">Logout</a>
+                <span class="welcome-text">Welcome, <%= user.full_name || user.username %></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>My Dashboard</h1>
+                <p>Welcome back, <%= user.full_name || user.username %>!</p>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>Enrolled Courses</h3>
+                    <div class="stat-number"><%= enrollments.length %></div>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h2>My Courses</h2>
+                </div>
+                
+                <% if (enrollments.length === 0) { %>
+                    <p>You haven't enrolled in any courses yet. <a href="/courses">Browse courses</a></p>
+                <% } else { %>
+                    <div class="course-grid">
+                        <% enrollments.forEach(enrollment => { %>
+                            <div class="course-card">
+                                <img src="<%= enrollment.thumbnail_url || '/images/default-course.jpg' %>" alt="<%= enrollment.title %>">
+                                <div class="course-info">
+                                    <h3><%= enrollment.title %></h3>
+                                    <p class="description"><%= enrollment.description.substring(0, 100) %>...</p>
+                                    <div class="progress-bar">
+                                        <div class="progress" style="width: <%= enrollment.progress %>%"></div>
+                                    </div>
+                                    <p>Progress: <%= enrollment.progress %>%</p>
+                                    <a href="/courses/<%= enrollment.course_id %>" class="btn-secondary">Continue Learning</a>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Skill Academy. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
